@@ -1,0 +1,46 @@
+{
+  "note": "All times UTC. IST = UTC+5:30. Winter: ET = UTC-5, CET = UTC+1 (summer both shift 1 h; move the UTC times 1 h earlier from late March to late October to keep the same local times).",
+  "instagram": {
+    "audience": "India (Hinglish)",
+    "slots_utc": [
+      "08:30",
+      "14:00"
+    ],
+    "local": [
+      "2:00 PM IST - afternoon break window (2-5 PM weekday peak in Indian studies)",
+      "7:30 PM IST - evening home-scroll peak"
+    ],
+    "catchup_utc": [
+      "16:00"
+    ],
+    "catchup_local": "9:30 PM IST - only if a main slot has already passed (or for a 3rd post like a winner carousel)"
+  },
+  "youtube": {
+    "audience": "US + Europe (English)",
+    "slots_utc": [
+      "19:00",
+      "01:00"
+    ],
+    "local": [
+      "2:00 PM ET / 11 AM PT / 8:00 PM CET - US afternoon default + Europe evening",
+      "8:00 PM ET / 5:00 PM PT (00:30 / 6:30 AM IST) - US evening scroll"
+    ],
+    "catchup_utc": [
+      "22:00"
+    ],
+    "catchup_local": "5:00 PM ET / 11:00 PM CET (3:30 AM IST) - only if a main slot is taken or passed"
+  },
+  "mode": "schedule",
+  "test_week": {
+    "start": "2026-12-24",
+    "end": "2026-12-30",
+    "report_date": "2026-12-31",
+    "note": "Daily run posts only between start and end (UTC dates). On report_date it writes the final report instead. To continue after the test, move 'end' later.",
+    "targets": {
+      "floor_views_per_video": 1000,
+      "breakout_views": 10000,
+      "weekly_views_per_platform": 10000,
+      "rescue_below_views_after_24h": 300
+    }
+  }
+}

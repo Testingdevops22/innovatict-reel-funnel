@@ -1,0 +1,9 @@
+Kya koi already aapke Microsoft 365 tenant mein ghusa baitha hai? Pandrah minute mein check karo.
+Socho tum chhutti se ghar laute ho. Lekin ghar mein koi chupke se reh raha hai. Kaise pakdoge? Paanch nishaan dekho.
+Pehla: society ka register. Raat teen baje, kisi anjaan desh se entry? Yeh hai sign-in logs.
+Doosra: tumhari chitthiyan chupke se kisi aur ke pate pe ja rahi hain. Yeh hai inbox forwarding rule.
+Teesra: kisi ne duplicate chaabi banwa li, jo password badalne ke baad bhi chalti hai. Yeh hai app consent.
+Chautha: master key kiske paas hai? List mein ek naya naam dikha, toh khatra. Yeh hai Global Admin role.
+Paanchva: tumhara OTP ab kisi aur ke phone pe ja raha hai. Yeh hai naya MFA method.
+Paanch nishaan, pandrah minute. Sab kuch Entra admin center aur Exchange admin center mein milta hai.
+Aapne last time kab check kiya tha? Comment mein batao. Aur aise hi cloud gyaan ke liye follow karo.

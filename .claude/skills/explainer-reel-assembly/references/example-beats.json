@@ -1,0 +1,6 @@
+{"title":["Entra ID","asal mein kya hai?"],"brand":"InnovaticT","world":"Society gate","fps":30,"caption_style":"banner",
+"beats":[
+{"id":"b01","role":"hook","start":0,"end":4,"line":"Tum ek badi society ke secretary ho.","highlight":["secretary"],"label":null,"numbers":null,"scene":"Wide shot of a society gate"},
+{"id":"b02","role":"rung","start":4,"end":9,"line":"Har flat ka naam ek register mein likha hai. Yeh hai directory.","highlight":["directory."],"label":"Directory","numbers":{"pill":"₹500","total":"₹500"},"scene":"Guard with a big register"},
+{"id":"b03","role":"rung","start":9,"end":15,"line":"Guard card ke saath phone pe OTP bhi maangta hai. Yeh hai MFA.","highlight":["MFA."],"label":"MFA","numbers":{"pill":"₹2,000","total":"₹2,500"},"level":"LEVEL 2","scene":"Resident shows ID card and phone OTP"}
+]}

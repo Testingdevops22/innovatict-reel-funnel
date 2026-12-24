@@ -1,0 +1,78 @@
+name: Daily content run (1-week test, Instagram Hinglish + YouTube Shorts English)
+
+on:
+  schedule:
+    - cron: "30 3 * * *"        # 03:30 UTC = 9:00 AM IST; first slot is 08:30 UTC (2:00 PM IST)
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Build everything but do not send to iHatePosting"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      IHATEPOSTING_API_KEY: ${{ secrets.IHATEPOSTING_API_KEY }}
+      YT_HANDLE: ${{ vars.YT_HANDLE || '@innovatict' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Test-week gate (posts 24-30 Dec, report on 31 Dec, then off)
+        id: gate
+        run: python3 scripts/window.py
+
+      - name: System packages
+        if: steps.gate.outputs.mode == 'run'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libcairo2
+          mkdir -p ~/.fonts && for f in ExtraBold Bold SemiBold Medium; do
+            curl -sL -o ~/.fonts/Poppins-$f.ttf https://github.com/google/fonts/raw/main/ofl/poppins/Poppins-$f.ttf; done
+          fc-cache -f >/dev/null
+          pip install -q cairocffi numpy opencv-python-headless scipy
+
+      - name: Research, write, voice, render and schedule (Claude Code, headless)
+        if: steps.gate.outputs.mode == 'run'
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: "/daily-run"
+          claude_args: "--allowedTools Bash,Read,Write,Edit,Glob,Grep --max-turns 300"
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          IG_INTEGRATION_ID: ${{ vars.IG_INTEGRATION_ID }}
+          YT_INTEGRATION_ID: ${{ vars.YT_INTEGRATION_ID }}
+          MODE: ${{ vars.MODE || 'schedule' }}
+          DRY_RUN: ${{ github.event.inputs.dry_run == 'true' && '1' || '0' }}
+          TEST_DAY: ${{ steps.gate.outputs.day }}
+
+      - name: Final test-week report (31 Dec)
+        if: steps.gate.outputs.mode == 'report'
+        run: python3 scripts/stats.py && python3 scripts/final_report.py
+
+      - name: Test week is over
+        if: steps.gate.outputs.mode == 'off'
+        run: echo "Outside the test week (see test_week in schedule.json). Nothing posted."
+
+      - name: Keep the outputs
+        if: always() && steps.gate.outputs.mode != 'off'
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-${{ github.run_id }}
+          path: out/
+          retention-days: 30
+
+      - name: Save logs, stats and history
+        if: always() && steps.gate.outputs.mode != 'off'
+        run: |
+          git config user.name "reel-bot"; git config user.email "reel-bot@users.noreply.github.com"
+          git add data/ || true
+          for f in out/*/scoreboard.md out/*/share_today.md out/test-week-report.md; do [ -f "$f" ] && git add -f "$f"; done; true
+          git commit -m "test week $(date -u +%F)" || echo "nothing to commit"
+          git push || true

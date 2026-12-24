@@ -1,0 +1,13 @@
+[
+ {"name": "Cloud360 Training", "handle": "@cloud360_solutions"},
+ {"name": "John Savill's Technical Training", "handle": "@NTFAQGuy"},
+ {"name": "Jonathan Edwards", "handle": "@bearded365guy"},
+ {"name": "Microsoft Mechanics", "handle": "@MSFTMechanics"},
+ {"name": "Andy Malone MVP", "handle": "@AndyMaloneMVP"},
+ {"name": "Microsoft Azure", "handle": "@MicrosoftAzure"},
+ {"name": "MSFT WebCast", "handle": "@MSFTWebCast"},
+ {"name": "Vlad Talks Tech", "handle": "@VladTalksTech"},
+ {"name": "Microsoft Community Learning", "handle": "@MicrosoftCommunityLearning"},
+ {"name": "Microsoft Security", "handle": "@MicrosoftSecurity"},
+ {"name": "Office365Concepts", "handle": "@Office365Concepts"}
+]
